@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Projetos</title>
+</head>
+<body>
+
+<h1>Projetos</h1>
+
+<input type="text" id="descricao" placeholder="Descrição">
+<button onclick="adicionar()">Adicionar</button>
+
+<ul id="lista"></ul>
+
+<script>
+function listar() {
+    fetch("http://localhost:8080/projetos")
+        .then(r => r.json())
+        .then(data => {
+            let lista = document.getElementById("lista");
+            lista.innerHTML = "";
+
+            data.forEach(p => {
+                let item = document.createElement("li");
+                item.innerText = p.descricao;
+                lista.appendChild(item);
+            });
+        });
+}
+
+function adicionar() {
+    let descricao = document.getElementById("descricao").value;
+
+    fetch("http://localhost:8080/projetos", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            descricao: descricao,
+            dataInicio: "2024-01-01",
+            dataFim: "2024-12-31"
+        })
+    }).then(() => listar());
+}
+
+listar();
+</script>
+
+</body>
+</html>
